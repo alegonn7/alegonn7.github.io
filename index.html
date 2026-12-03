@@ -1,8 +1,67 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Demos de desarrollo | Alejandro González</title><style>:root{color-scheme:light;--bg:#f3f4ee;--ink:#1b302b;--accent:#255f4e;--line:#c7d5cc}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}main,header{width:min(60rem,100% - 2.5rem);margin:auto}header{padding:1.8rem 0;border-bottom:1px solid var(--line)}main{padding:clamp(2rem,8vw,6rem) 0}h1{font-size:clamp(2.5rem,8vw,5.1rem);line-height:1.03;letter-spacing:-.055em;margin:.35em 0}h2{line-height:1.2}a{color:var(--accent);text-underline-offset:.2em}p{max-width:64ch}.eyebrow{font-size:.83rem;text-transform:uppercase;letter-spacing:.14em;font-weight:750}.card{display:block;margin:2rem 0;padding:1.5rem;background:white;border:1px solid var(--line);border-radius:.7rem}.card h2{margin:.15rem 0 .6rem}button,select{font:inherit;padding:.5rem .85rem;border-radius:.4rem;border:1px solid var(--accent);background:white;color:var(--ink)}button{background:var(--accent);color:white;cursor:pointer}button.secondary{background:white;color:var(--accent)}:focus-visible{outline:3px solid #116d9c;outline-offset:3px}.controls{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}output{display:block;margin-top:1rem;min-height:2rem}footer{border-top:1px solid var(--line);margin-top:2.7rem;padding-top:1rem}</style></head><body><header><a href="https://github.com/alegonn7">Alejandro González en GitHub</a></header><main><p class="eyebrow">Portfolio técnico</p>
-<h1>Proyectos y demos</h1><p>Soy Alejandro González, desarrollador fullstack y estudiante de Ingeniería en Sistemas de Información en la UTN. Este espacio reúne demos que podés probar desde el navegador.</p>
-<section aria-label="Demos disponibles">
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Portfolio técnico de Alejandro González. Decisiones de desarrollo, casos de sistemas en uso y demos interactivas.">
+<meta name="theme-color" content="#f6f4ee">
+<title>Alejandro González — Portfolio técnico</title>
+<style>
+:root{color-scheme:light;--paper:#f6f4ee;--white:#fffcf6;--ink:#242132;--muted:#55526a;--line:#d5d0df;--violet:#4e347d;--night:#211a37;--mint:#dbf0c8;--measure:70rem}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}h1,h2,h3,p,dl,dd{margin:0}h1,h2,h3{line-height:1.04}a{color:inherit;text-underline-offset:.25em}a:focus-visible,summary:focus-visible{outline:3px solid #9053ce;outline-offset:5px}img{max-width:100%}
+.wrap{width:min(var(--measure),100% - 3rem);margin-inline:auto}.skip{position:absolute;left:1rem;top:1rem;z-index:5;transform:translateY(-200%);background:var(--white);padding:.6rem 1rem}.skip:focus{transform:none}
+.site-header{border-bottom:1px solid var(--line)}.head-inner{display:flex;align-items:center;justify-content:space-between;gap:1.1rem;min-height:4.5rem;padding:.8rem 0}.identity{font-size:1.05rem;font-weight:790;text-decoration:none;letter-spacing:-.025em}.nav{display:flex;flex-wrap:wrap;gap:.55rem 1.3rem;align-items:center}.nav a{font-size:.9rem;font-weight:650;color:var(--muted);text-decoration:none}.nav a:hover,.foot-links a:hover{color:var(--violet);text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center;padding:clamp(3rem,8vw,6.2rem) 0}.label,.term,.chip{font-size:.76rem;line-height:1.3;font-weight:780;letter-spacing:.06em;text-transform:uppercase}.label{color:var(--violet);margin-bottom:1rem}.hero h1{font-size:clamp(3.1rem,7vw,6.35rem);font-weight:820;letter-spacing:-.083em;max-width:10ch}.hero p:not(.label){color:var(--muted);margin-top:1.3rem;max-width:48ch;font-size:1.075rem}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.1rem;margin-top:1.65rem}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;border-radius:.4rem;background:var(--night);color:#fff;font-size:.91rem;font-weight:740;padding:.55rem .95rem;gap:.5rem;text-decoration:none}.button:hover{background:var(--violet)}.link{color:var(--violet);font-weight:730}
+.feature{margin:0;background:var(--night);color:#fff;padding:clamp(1.2rem,3vw,2rem);border-radius:1.1rem;box-shadow:0 14px 32px #211a3720}.feature .label{color:#e2d6f5;margin-bottom:.65rem}.feature h2{font-size:clamp(1.5rem,3.1vw,2.35rem);letter-spacing:-.04em}.feature figcaption{color:#dfd7ed;margin-top:1rem;font-size:.91rem}.states{margin-top:1.3rem;display:grid;gap:.5rem}.state{display:flex;justify-content:space-between;align-items:center;gap:.55rem;padding:.6rem .72rem;border:1px solid #695b86;border-radius:.4rem;font-size:.88rem}.state strong{font-variant-numeric:tabular-nums}.state span{color:#eee8f8}.state.focus{background:#3f315b}.state .available{color:var(--mint)}
+.band{border-top:1px solid var(--line);padding:clamp(2.5rem,7vw,5rem) 0;scroll-margin-top:1rem}.section-head{display:flex;flex-wrap:wrap;align-items:end;gap:.6rem 2rem;justify-content:space-between;margin-bottom:1.5rem}.section-head h2{font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.065em}.section-head p{max-width:43ch;color:var(--muted)}
+.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.case,.demo{background:var(--white);border:1px solid var(--line);border-radius:.85rem;padding:clamp(1.15rem,3vw,1.75rem)}.case{display:flex;flex-direction:column;gap:.77rem}.case h3,.demo h3{font-size:clamp(1.4rem,2.7vw,2rem);letter-spacing:-.05em}.case .chip,.demo .chip{color:var(--violet)}.case p,.demo p,.case dd{color:var(--muted)}.case dl{display:grid;gap:.6rem}.case dd{padding-top:.15rem}.term{color:var(--ink)}.stack{font-size:.86rem;font-weight:690;padding-top:.65rem;border-top:1px solid var(--line);margin-top:auto}
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}.demo h3{margin:.5rem 0 .65rem}.demo .actions{margin-top:1rem}.about{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 3rem}.about p{color:var(--muted)}.about strong{color:var(--ink)}.site-footer{border-top:1px solid var(--line);padding:1.5rem 0 2rem;color:var(--muted)}.foot-inner,.foot-links{display:flex;flex-wrap:wrap;gap:.55rem 1.15rem;justify-content:space-between}.foot-links a{font-weight:700}
+@media(max-width:760px){.hero,.about{grid-template-columns:1fr}.hero h1{max-width:14ch}.feature{max-width:36rem}}@media(max-width:560px){.wrap{width:calc(100% - 2rem)}.head-inner{align-items:flex-start;flex-direction:column;gap:.45rem}.case-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="inicio">
+<a class="skip" href="#contenido">Ir al contenido</a>
+<header class="site-header"><div class="wrap head-inner">
+<a class="identity" href="#inicio">Alejandro González</a>
+<nav class="nav" aria-label="Navegación principal"><a href="#casos">Casos técnicos</a><a href="#demos">Demos</a><a href="#sobre-mi">Sobre mí</a><a href="https://github.com/alegonn7">GitHub ↗</a></nav>
+</div></header>
+<main id="contenido" class="wrap">
+<section class="hero" aria-labelledby="titulo">
+<div><p class="label">Portfolio técnico</p><h1 id="titulo">Desarrollo de sistemas en uso.</h1>
+<p>Soy Alejandro González, desarrollador fullstack y estudiante de Ingeniería en Sistemas de Información en la UTN. Acá cuento qué implementé en Binary Goats y qué decisiones tomé al pasar del problema a un sistema que había que operar y mantener.</p>
+<div class="actions"><a class="button" href="#casos">Ver casos técnicos ↓</a><a class="link" href="#demos">Probar una demo</a></div></div>
+<figure class="feature"><p class="label">TurnoMio · Regla de negocio</p><h2>Dos intentos.<br>Un solo turno.</h2>
+<div class="states" aria-label="Ejemplo ilustrativo de disponibilidad">
+<div class="state"><strong>09:00</strong><span class="available">Disponible</span></div>
+<div class="state focus"><strong>09:30</strong><span>Primer intento: confirmado</span></div>
+<div class="state focus"><strong>09:30</strong><span>Segundo intento: ocupado</span></div>
+<div class="state"><strong>10:00</strong><span class="available">Disponible</span></div></div>
+<figcaption>Ejemplo con datos ficticios. En el sistema real, la base de datos protege la reserva frente a intentos concurrentes.</figcaption>
+</figure></section>
+<section id="casos" class="band" aria-labelledby="casos-titulo">
+<div class="section-head"><h2 id="casos-titulo">Casos técnicos</h2><p>Responsabilidades y decisiones en productos que desarrollo y mantengo en Binary Goats.</p></div>
+<div class="case-grid">
+<article class="case"><p class="chip">Disponibilidad · Integraciones</p><h3>TurnoMio</h3>
+<dl><div><dt class="term">Problema</dt><dd>Organizar reservas para negocios con varios profesionales o espacios, respetando sus horarios y bloqueos.</dd></div><div><dt class="term">Mi aporte</dt><dd>Implementé el calendario, el cálculo de disponibilidad y el cobro de señas. Usé transacciones para evitar turnos duplicados cuando coinciden dos intentos.</dd></div></dl><p class="stack">Node.js · Next.js · PostgreSQL · Mercado Pago</p></article>
+<article class="case"><p class="chip">Operación comercial · Datos</p><h3>BG Gestión</h3>
+<dl><div><dt class="term">Problema</dt><dd>Registrar ventas y consultar stock por sucursal desde el mismo sistema.</dd></div><div><dt class="term">Mi aporte</dt><dd>Desarrollé la app de escritorio para caja, stock, arqueos y reportes. Integré facturación y cobros, y desarrollé un escáner móvil para leer códigos sin hardware adicional.</dd></div></dl><p class="stack">Electron · React · TypeScript · Expo · PostgreSQL</p></article>
+<article class="case"><p class="chip">Web y móvil · Despliegue</p><h3>BG Gym</h3>
+<dl><div><dt class="term">Problema</dt><dd>Dar al equipo del gimnasio una forma de administrar rutinas y cuotas, y a los alumnos acceso a sus ejercicios.</dd></div><div><dt class="term">Mi aporte</dt><dd>Desarrollé el panel, los permisos por rol y la app para consultar rutinas y registrar progreso. Desplegué y doy soporte al sistema en Linux con Docker y Nginx.</dd></div></dl><p class="stack">NestJS · Prisma · PostgreSQL · Next.js · Expo</p></article>
+<article class="case"><p class="chip">E-commerce · Pagos y envíos</p><h3>BG Tienda</h3>
+<dl><div><dt class="term">Problema</dt><dd>Conectar una tienda online con el catálogo y el stock que el comercio ya administra.</dd></div><div><dt class="term">Mi aporte</dt><dd>Vinculé catálogo y pedidos con BG Gestión. Implementé cobros en la cuenta del comercio con Mercado Pago y conecté la cotización y el seguimiento de envíos.</dd></div></dl><p class="stack">Next.js · TypeScript · Supabase · Mercado Pago</p></article>
+</div></section>
+<section id="demos" class="band" aria-labelledby="demos-titulo">
+<div class="section-head"><h2 id="demos-titulo">Demos para probar</h2><p>Ejercicios independientes con datos ficticios. Cada uno muestra una decisión técnica o una regla que podés comprobar desde el navegador.</p></div>
+<div class="lab-grid">
 <!-- demos:start -->
-<article class="card"><p class="eyebrow">Sistemas · JavaScript</p><h2>Agenda de turnos</h2><p>Una demo para probar reservas duplicadas y el estado de disponibilidad con datos ficticios.</p><a href="./demos/agenda-de-turnos/">Abrir demo de agenda</a></article>
+<article class="demo"><p class="chip">JavaScript · Reglas de negocio</p><h3>Agenda de turnos</h3><p>Elegí un horario, reservá y repetí el intento para comprobar cómo se evita una reserva duplicada.</p><div class="actions"><a class="button" href="./demos/agenda-de-turnos/">Abrir demo ↗</a><a class="link" href="https://github.com/alegonn7/alegonn7.github.io/tree/main/demos/agenda-de-turnos">Ver código</a></div></article>
 <!-- demos:end -->
-</section><footer><a href="https://binarygoats.com.ar/">Portafolio de Binary Goats</a> · <a href="https://github.com/alegonn7/alegonn7.github.io">Código del sitio</a></footer></main></body></html>
+</div></section>
+<section id="sobre-mi" class="band about" aria-labelledby="sobre-titulo">
+<div class="section-head"><h2 id="sobre-titulo">Sobre mí</h2></div>
+<div><p><strong>Desarrollo y doy soporte a los sistemas de Binary Goats.</strong> También trabajo de forma freelance en sitios a medida y en correcciones sobre aplicaciones existentes.</p><div class="actions"><a class="link" href="https://www.linkedin.com/in/alejandro-gonzalez222/">LinkedIn ↗</a><a class="link" href="https://github.com/alegonn7">GitHub ↗</a></div></div>
+</section></main>
+<footer class="site-footer"><div class="wrap foot-inner"><p>Alejandro González · Portfolio técnico</p><div class="foot-links"><a href="https://binarygoats.com.ar/">Sitio de Binary Goats ↗</a><a href="#inicio">Volver arriba ↑</a></div></div></footer>
+</body></html>
