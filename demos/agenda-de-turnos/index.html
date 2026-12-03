@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agenda de turnos | Alejandro González</title><style>:root{color-scheme:light;--bg:#f3f4ee;--ink:#1b302b;--accent:#255f4e;--line:#c7d5cc}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}main,header{width:min(60rem,100% - 2.5rem);margin:auto}header{padding:1.8rem 0;border-bottom:1px solid var(--line)}main{padding:clamp(2rem,8vw,6rem) 0}h1{font-size:clamp(2.5rem,8vw,5.1rem);line-height:1.03;letter-spacing:-.055em;margin:.35em 0}h2{line-height:1.2}a{color:var(--accent);text-underline-offset:.2em}p{max-width:64ch}.eyebrow{font-size:.83rem;text-transform:uppercase;letter-spacing:.14em;font-weight:750}.card{display:block;margin:2rem 0;padding:1.5rem;background:white;border:1px solid var(--line);border-radius:.7rem}.card h2{margin:.15rem 0 .6rem}button,select{font:inherit;padding:.5rem .85rem;border-radius:.4rem;border:1px solid var(--accent);background:white;color:var(--ink)}button{background:var(--accent);color:white;cursor:pointer}button.secondary{background:white;color:var(--accent)}:focus-visible{outline:3px solid #116d9c;outline-offset:3px}.controls{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}output{display:block;margin-top:1rem;min-height:2rem}footer{border-top:1px solid var(--line);margin-top:2.7rem;padding-top:1rem}</style></head><body><header><a href="../../">Volver al portfolio</a></header><main><p class="eyebrow">Demo interactiva · estado local</p><h1>Agenda de turnos</h1><p>Elegí un horario y probá reservarlo dos veces. También podés simular dos intentos consecutivos para el mismo turno.</p>
+<section class="card" aria-labelledby="demo-title"><h2 id="demo-title">Reservar un horario</h2>
+<div class="controls"><label for="slot">Horario</label><select id="slot"><option>09:00</option><option>09:30</option><option>10:00</option><option>10:30</option></select>
+<button id="once">Reservar</button><button id="twice">Simular dos intentos</button><button class="secondary" id="reset">Reiniciar</button></div>
+<output id="status" role="status" aria-live="polite"></output><p id="occupied">Horarios ocupados: ninguno.</p></section>
+<footer><p>Demo estática de una regla de negocio, con horarios ficticios. En una aplicación con usuarios concurrentes, la garantía debe aplicarse de forma atómica en la base de datos.</p><a href="https://github.com/alegonn7/alegonn7.github.io/tree/main/demos/agenda-de-turnos">Ver código fuente</a></footer>
+<script>
+function reserve(occupied, slot) {
+  if (occupied.includes(slot)) return {ok:false,occupied};
+  return {ok:true,occupied:[...occupied,slot]};
+}
+let occupied=[];
+const slot=document.getElementById("slot"), status=document.getElementById("status"), list=document.getElementById("occupied");
+function attempt() {
+  const result=reserve(occupied,slot.value);
+  occupied=result.occupied;
+  list.textContent="Horarios ocupados: "+(occupied.join(", ")||"ninguno")+".";
+  return result.ok?"Reserva confirmada":"Horario ocupado";
+}
+document.getElementById("once").onclick=()=>{status.textContent=attempt()+" para las "+slot.value+".";};
+document.getElementById("twice").onclick=()=>{status.textContent="Primer intento: "+attempt()+". Segundo intento: "+attempt()+".";};
+document.getElementById("reset").onclick=()=>{occupied=[];list.textContent="Horarios ocupados: ninguno.";status.textContent="Agenda reiniciada.";};
+</script></main></body></html>
